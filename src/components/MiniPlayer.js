@@ -39,7 +39,7 @@ const MiniPlayer = ({ onPress }) => {
       <View style={styles.content}>
         <View style={styles.songInfo}>
           <View style={styles.iconContainer}>
-            <Ionicons name="musical-notes" size={20} color="#fff" />
+            <Ionicons name="musical-notes" size={22} color="#000" />
           </View>
           <View style={styles.textContainer}>
             <Text style={styles.title} numberOfLines={1}>
@@ -52,10 +52,10 @@ const MiniPlayer = ({ onPress }) => {
         </View>
         <View style={styles.controls}>
           <TouchableOpacity onPress={handlePlayPause} style={styles.playButton}>
-            <Ionicons name={isPlaying ? 'pause' : 'play'} size={24} color="#fff" />
+            <Ionicons name={isPlaying ? 'pause' : 'play'} size={20} color="#000" />
           </TouchableOpacity>
           <TouchableOpacity onPress={stopSong} style={styles.stopButton}>
-            <Ionicons name="stop" size={20} color="#fff" />
+            <Ionicons name="close" size={24} color="#b3b3b3" />
           </TouchableOpacity>
         </View>
       </View>
@@ -68,15 +68,15 @@ const MiniPlayer = ({ onPress }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#2a2a2a',
-    borderTopWidth: 1,
-    borderTopColor: '#3a3a3a',
+    backgroundColor: '#282828',
+    borderTopWidth: 0,
   },
   content: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 12,
+    padding: 10,
+    paddingHorizontal: 12,
   },
   songInfo: {
     flex: 1,
@@ -85,51 +85,52 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   iconContainer: {
-    width: 40,
-    height: 40,
+    width: 48,
+    height: 48,
     borderRadius: 6,
-    backgroundColor: '#3a3a3a',
+    backgroundColor: '#1DB954',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 10,
+    marginRight: 12,
   },
   textContainer: {
     flex: 1,
   },
   title: {
     color: '#fff',
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 13,
+    fontWeight: '700',
     marginBottom: 2,
   },
   artist: {
-    color: '#999',
-    fontSize: 12,
+    color: '#b3b3b3',
+    fontSize: 11,
+    fontWeight: '500',
   },
   controls: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   playButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#1DB954',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#fff',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
   },
   stopButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#3a3a3a',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
   },
   progressBar: {
-    height: 2,
-    backgroundColor: '#3a3a3a',
+    height: 3,
+    backgroundColor: '#181818',
   },
   progress: {
     height: '100%',
