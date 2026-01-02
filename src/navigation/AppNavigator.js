@@ -7,6 +7,7 @@ import HomeScreen from '../screens/HomeScreen';
 import PlaylistsScreen from '../screens/PlaylistsScreen';
 import PlaylistDetailScreen from '../screens/PlaylistDetailScreen';
 import PlayerScreen from '../screens/PlayerScreen';
+import BrowseScreen from '../screens/BrowseScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -20,7 +21,9 @@ const HomeTabs = () => {
           let iconName;
 
           if (route.name === 'Home') {
-            iconName = focused ? 'home' : 'home-outline';
+            iconName = focused ? 'homBrowse') {
+            iconName = focused ? 'compass' : 'compass-outline';
+          } else if (route.name === 'e' : 'home-outline';
           } else if (route.name === 'Playlists') {
             iconName = focused ? 'list' : 'list-outline';
           }
@@ -43,7 +46,8 @@ const HomeTabs = () => {
           letterSpacing: 0.5,
         },
       })}
-    >
+    >Browse" component={BrowseScreen} />
+      <Tab.Screen name="
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Playlists" component={PlaylistsScreen} />
     </Tab.Navigator>

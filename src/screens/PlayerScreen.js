@@ -15,7 +15,6 @@ import { Slider } from '@react-native-community/slider';
 import { useMusicContext } from '../context/MusicContext';
 import { formatTime } from '../utils/helpers';
 import audioPlayer from '../utils/audioPlayer';
-import { LinearGradient } from 'expo-linear-gradient';
 
 const { width, height } = Dimensions.get('window');
 
@@ -41,6 +40,33 @@ const PlayerScreen = ({ navigation }) => {
           handleNextSong();
         }
       }
+    }, 500);
+
+    return () => clearInterval(interval);
+  }, [currentSong, shuffle, repeat]);
+
+  useEffect(() => {
+    // Pulse animation when playing
+    if (isPlaying) {
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(scaleAnim, {
+            toValue: 1.05,
+            duration: 1000,
+            useNativeDriver: true,
+          }),
+          Animated.timing(scaleAnim, {
+            toValue: 1,
+            duration: 1000,
+            useNativeDriver: true,
+          }),
+        ])
+      ).start();
+    } else {
+      scaleAnim.setValue(1);
+    }
+  }, [isPlaying]);
+
   const handlePlayPause = async () => {
     if (isPlaying) {
       await pauseSong();
@@ -96,7 +122,11 @@ const PlayerScreen = ({ navigation }) => {
           <Text style={styles.emptySubtext}>Select a song from your library</Text>
         </View>
       </SafeAreaView>
-    ); edges={['top']}>
+    );
+  }
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.headerButton}>
@@ -240,38 +270,7 @@ const PlayerScreen = ({ navigation }) => {
         </View>
 
         <View style={{ height: 40 }} />
-      </Scroll  value={position}
-          onSlidingComplete={handleSeek}
-          minimumTrackTintColor="#1DB954"
-          maximumTrackTintColor="#3a3a3a"
-          thumbTintColor="#1DB954"
-        />
-        <View style={styles.timeContainer}>
-          <Text style={styles.timeText}>{formatTime(position)}</Text>
-          <Text style={styles.timeText}>{formatTime(duration)}</Text>
-        </View>
-      </View>
-
-      <View style={styles.controlsContainer}>
-        <TouchableOpacity style={styles.controlButton}>
-          <Ionicons name="play-skip-back" size={32} color="#999" />
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={handlePlayPause} style={styles.playButton}>
-          <Ionicons name={isPlaying ? 'pause' : 'play'} size={36} color="#fff" />
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.controlButton}>
-          <Ionicons name="play-skip-forward" size={32} color="#999" />
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.bottomControls}>
-        <TouchableOpacity onPress={stopSong} style={styles.stopButton}>
-          <Ionicons name="stop" size={24} color="#fff" />
-          <Text style={styles.stopText}>Stop</Text>
-        </TouchableOpacity>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
