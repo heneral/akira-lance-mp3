@@ -1,0 +1,44 @@
+
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1DB954;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f7a35;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="musicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="180" fill="url(#bgGradient)"/>
+  
+  <!-- Large music note -->
+  <g transform="translate(300, 200)">
+    <!-- Note stem -->
+    <rect x="330" y="100" width="45" height="380" rx="22.5" fill="url(#musicGradient)"/>
+    
+    <!-- Note head (ellipse) -->
+    <ellipse cx="312" cy="480" rx="110" ry="85" fill="url(#musicGradient)"/>
+    
+    <!-- Flag at top -->
+    <path d="M 375 100 Q 450 80, 480 150 Q 490 200, 460 240 Q 420 260, 375 250 Z" fill="url(#musicGradient)"/>
+  </g>
+  
+  <!-- Text: AKIRA -->
+  <text x="512" y="680" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
+        fill="#ffffff" text-anchor="middle" letter-spacing="8">AKIRA</text>
+  
+  <!-- Text: LANCE -->
+  <text x="512" y="800" font-family="Arial, sans-serif" font-size="100" font-weight="bold" 
+        fill="#ffffff" text-anchor="middle" letter-spacing="6">LANCE</text>
+  
+  <!-- Decorative sound waves -->
+  <g opacity="0.3">
+    <path d="M 100 350 Q 150 320, 200 350" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M 100 380 Q 150 350, 200 380" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M 100 410 Q 150 380, 200 410" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

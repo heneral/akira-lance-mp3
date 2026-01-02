@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akira Lance MP3 Player - Logo Preview</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #1DB954;
+            font-size: 3em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 1.2em;
+            margin-bottom: 50px;
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .preview-card {
+            background: #2a2a2a;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        .preview-card h2 {
+            color: #1DB954;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        .preview-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            background: #1a1a1a;
+            padding: 20px;
+        }
+        .icon-preview img {
+            width: 256px;
+            height: 256px;
+        }
+        .splash-preview img {
+            width: 200px;
+            height: auto;
+        }
+        .info {
+            background: #2a2a2a;
+            border-radius: 16px;
+            padding: 30px;
+            border-left: 4px solid #1DB954;
+        }
+        .info h3 {
+            color: #1DB954;
+            margin-top: 0;
+        }
+        .info ul {
+            line-height: 1.8;
+        }
+        .success {
+            background: rgba(29, 185, 84, 0.1);
+            border: 2px solid #1DB954;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .success p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        .file-list {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin-top: 20px;
+        }
+        .file-list code {
+            color: #1DB954;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 AKIRA LANCE MP3 PLAYER</h1>
+        <p class="subtitle">Your Custom App Logo Preview</p>
+
+        <div class="success">
+            <h2>✅ Logo Created Successfully!</h2>
+            <p>Your Akira Lance MP3 Player now has a professional custom logo</p>
+        </div>
+
+        <div class="preview-grid">
+            <div class="preview-card icon-preview">
+                <h2>📱 App Icon</h2>
+                <img src="icon.png" alt="App Icon">
+                <p style="color: #999; margin-top: 15px;">1024 x 1024 pixels</p>
+            </div>
+
+            <div class="preview-card icon-preview">
+                <h2>🤖 Android Adaptive Icon</h2>
+                <img src="adaptive-icon.png" alt="Adaptive Icon">
+                <p style="color: #999; margin-top: 15px;">1024 x 1024 pixels</p>
+            </div>
+
+            <div class="preview-card splash-preview">
+                <h2>🚀 Splash Screen</h2>
+                <img src="splash.png" alt="Splash Screen">
+                <p style="color: #999; margin-top: 15px;">1242 x 2436 pixels</p>
+            </div>
+        </div>
+
+        <div class="info">
+            <h3>🎨 Design Features</h3>
+            <ul>
+                <li><strong>Color Scheme:</strong> Vibrant green gradient (#1DB954 - Spotify green)</li>
+                <li><strong>Main Element:</strong> Elegant musical note symbolizing audio playback</li>
+                <li><strong>Typography:</strong> Bold "AKIRA LANCE" text for strong branding</li>
+                <li><strong>Style:</strong> Modern, clean, and professional design</li>
+                <li><strong>Background:</strong> Dark theme matching the app interface</li>
+            </ul>
+
+            <h3>📁 Generated Files</h3>
+            <div class="file-list">
+                <code>assets/icon.png</code> - Main app icon<br>
+                <code>assets/splash.png</code> - Splash screen<br>
+                <code>assets/adaptive-icon.png</code> - Android adaptive icon<br>
+                <br>
+                <code>assets/icon.svg</code> - Vector source file<br>
+                <code>assets/splash.svg</code> - Vector source file<br>
+                <code>assets/adaptive-icon.svg</code> - Vector source file
+            </div>
+
+            <h3>🚀 Next Steps</h3>
+            <ul>
+                <li>The icons are already configured in <code>app.json</code></li>
+                <li>Restart your Expo development server to see the changes</li>
+                <li>The new logo will appear on your app's home screen</li>
+                <li>When you build the app, these icons will be used automatically</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
